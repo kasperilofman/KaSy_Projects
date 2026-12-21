@@ -1,15 +1,28 @@
-# Project 2: my-cat, my-grep, my-zip
+# Project 2: Unix Utilities
 
 ## Build
 gcc -Wall -o my-cat  my-cat.c
 gcc -Wall -o my-grep my-grep.c
 gcc -Wall -o my-zip  my-zip.c
 
+
+
 ## my-cat
-    ./my-cat file1 [file2 ...]
+
+# How to run
+`./my-cat file1 [file2 ...]`
+
+# description
 Prints each file to standard output, in order.
 
+
+
 ## my-grep
+
+# How to run
+`./my-grep searchterm [file ...]`, If no file, reads input from standard input. Enter the text, hit Enter and Ctrl+D
+
+# description
 Prints every line that contains `searchterm` (plain substring match, no regular expressions, meaning string has to match exactly). 
 With no file read standard input. 
 With no arguments print
@@ -17,11 +30,14 @@ With no arguments print
 An unreadable file prints.
 `my-grep: cannot open file` and exit with 1.
 
-# How to run
-`./my-grep searchterm [file ...]`, If no file, reads input from standard input. Enter the text, hit Enter and Ctrl+D
+
 
 ## my-zip
-    ./my-zip file1 [file2 ...] > out.z
+
+# How to run
+`./my-zip file1 [file2 ...] > out.z`
+
+# description
 Runlength encoding. Each run of the same character writes a 4-byte
 integer (the count) followed by the 1-byte character, to standard output.
 For example "aaabbb" becomes `3 'a' 3 'b'`.

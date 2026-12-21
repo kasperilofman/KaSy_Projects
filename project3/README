@@ -1,4 +1,9 @@
-# Project 3: xv6 system calls
+# Project 3: Kernel Hacking
+
+# How to run
+`make qemu-nox`
+Then type `readcount` or `syscalltest` at the xv6 `$` prompt.
+Exit QEMU with Ctrl-A, then X.
 
 Adds two system calls to xv6:
 
@@ -18,8 +23,3 @@ It returns -1 if `num` is invalid.
 ## Files added
 `readcount.c`   | Test for `getreadcount()`: the count grows by 10 after 10 reads
 `syscalltest.c` | Test for `getsyscount()`: counting, reset, other calls, invalid number
-
-## Run
-    make qemu-nox
-Then type `readcount` or `syscalltest` at the xv6 `$` prompt.
-Exit QEMU with Ctrl-A, then X.

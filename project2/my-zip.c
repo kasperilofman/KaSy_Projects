@@ -52,7 +52,5 @@ int main(int argc, char *argv[]) {
         compress_file(argv[i]);
     }
 
-    printf("\n");                           // Start from new line
-
     return 0;
 }
