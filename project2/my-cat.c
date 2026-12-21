@@ -30,7 +30,5 @@ int main(int argc, char *argv[]) {
         print_file(argv[i]);
     }
 
-    printf("\n");                                           // Start the next program from new line
-
     return 0;
 }
