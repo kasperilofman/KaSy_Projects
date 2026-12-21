@@ -1,0 +1,19 @@
+# Project 1: reverse
+
+Reads lines from a file (or standard input) and prints them in reverse order.
+
+## Build
+    gcc -Wall -o reverse reverse.c
+
+## Run
+    ./reverse                          # stdin -> stdout (end input with Ctrl-D)
+    ./reverse input.txt                # file -> stdout
+    ./reverse input.txt output.txt     # file -> file
+
+Example: 
+`input.txt` contains: hello, this, is, a, file (one per line).
+`output.txt` then contains them in the opposite order.
+
+## How it works
+- `getline()` reads each line of any length into a dynamically grown array
+- The array is printed from the last line to the first, and all memory is freed.

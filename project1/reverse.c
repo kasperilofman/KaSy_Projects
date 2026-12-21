@@ -2,23 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* 
-
-In order to start the program, use one of these comamnds
-Käynnistääksesi ohjelman, käytä jotain näistä komennoista
-
-./reverse
-./reverse input.txt
-./reverse input.txt output.txt
-
-*/
-
-// Define the maximum line length buffer
-// Maksimi rivi määrä bufferissa
+// maximum line length buffer
 #define MAX_LINE_LEN 1024
 
-// Function prototypes
-// Funktio prototyyppejä
 void reverse_lines(FILE *input, FILE *output);
 void handle_error(const char *message, const char *filename);
 
@@ -26,15 +12,13 @@ int main(int argc, char *argv[]) {
     FILE *input = stdin;
     FILE *output = stdout;
 
-    // Handle too many arguments
-    // Liian monta argumenttia
+    // too many arguments
     if (argc > 3) {
         fprintf(stderr, "usage: reverse <input> <output>\n");
         exit(1);
     }
 
-    // Handle input file if provided
-    // input tiedoston käsittely, jos annettu
+    // input file if provided
     if (argc > 1) {
         input = fopen(argv[1], "r");
         if (input == NULL) {
@@ -43,11 +27,9 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    // Handle output file if provided
-    // Output tiedoston käsittely, jos annettu
+    // output file if provided
     if (argc == 3) {
         // Check if input and output files are the same
-        // Tarkista ovatko input ja output tiedostot samat
         if (strcmp(argv[1], argv[2]) == 0) {
             fprintf(stderr, "Input and output file must differ\n");
             if (input != stdin) fclose(input);
@@ -62,11 +44,9 @@ int main(int argc, char *argv[]) {
     }
 
     // Reverse lines from input to output
-    // Rivien kääntö inputista outputtiin
     reverse_lines(input, output);
 
-    // Close files if they are not standard input/output
-    // Sulje tiedostot jos ne eivät ole standardi input/output
+    // Close files if not standard input/output
     if (input != stdin) fclose(input);
     if (output != stdout) fclose(output);
 
@@ -81,10 +61,8 @@ void reverse_lines(FILE *input, FILE *output) {
     size_t len = 0;
 
     // Read all lines into a dynamic array
-    // Lue kaikki rivit dynaaiseen taulukkoon
     while (getline(&line, &len, input) != -1) {
-        // Check if we need to expand our lines array
-        // Tarkista jos tarvitsee laajentaa rivien taulukkoa
+        // Check if need to expand lines array
         if (line_count >= line_capacity) {
             line_capacity = line_capacity ? line_capacity * 2 : 1;
             char **temp = realloc(lines, line_capacity * sizeof(char *));
@@ -103,9 +81,12 @@ void reverse_lines(FILE *input, FILE *output) {
     free(line);
 
     // Print lines in reverse order
-    // Tulosta rivit käänteisessä järjestyksessä
     for (size_t i = line_count; i > 0; i--) {
         fprintf(output, "%s", lines[i - 1]);
+        // if no newline at the end of the last line, add one
+        size_t l = strlen(lines[i - 1]);
+        if (l > 0 && lines[i - 1][l - 1] != '\n') fputc('\n', output);
+
         free(lines[i - 1]);
     }
     free(lines);
