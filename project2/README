@@ -10,11 +10,15 @@ gcc -Wall -o my-zip  my-zip.c
 Prints each file to standard output, in order.
 
 ## my-grep
-    ./my-grep searchterm [file ...]
-Prints every line that contains `searchterm` (plain substring match, no regular
-expressions, meaning string has to match exactly). With no file read standard input. With no arguments print
-`my-grep: searchterm [file ...]` and exit with 1. An unreadable file prints.
+Prints every line that contains `searchterm` (plain substring match, no regular expressions, meaning string has to match exactly). 
+With no file read standard input. 
+With no arguments print
+`my-grep: searchterm [file ...]` and exit with 1. 
+An unreadable file prints.
 `my-grep: cannot open file` and exit with 1.
+
+# How to run
+`./my-grep searchterm [file ...]`, If no file, reads input from standard input. Enter the text, hit Enter and Ctrl+D
 
 ## my-zip
     ./my-zip file1 [file2 ...] > out.z

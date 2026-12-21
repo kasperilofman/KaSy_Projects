@@ -6,7 +6,7 @@ Reads lines from a file (or standard input) and prints them in reverse order.
     gcc -Wall -o reverse reverse.c
 
 ## Run
-    ./reverse                          | stdin -> stdout (end input with Ctrl-D)
+    ./reverse                          | stdin -> stdout (end input with Enter and Ctrl-D)
     ./reverse input.txt                | file -> stdout
     ./reverse input.txt output.txt     | file -> file
 

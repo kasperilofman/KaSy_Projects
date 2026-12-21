@@ -32,17 +32,46 @@ void search_in_file(const char *search_term, const char *filename) {
 
 // same but from standard input
 void search_in_stdin(const char *search_term) {
+    char **lines = NULL;        // all lines read, like in reverse
+    size_t line_count = 0;
+    size_t line_capacity = 0;
     char *line = NULL;
     size_t len = 0;
-    long read;
 
-    while ((read = getline(&line, &len, stdin)) != -1) {
-        if (strstr(line, search_term) != NULL) {
-            printf("%s", line);
+    // Read all lines into a dynamic array until Ctrl-D (end of input)
+    while (getline(&line, &len, stdin) != -1) {
+        // Make the array bigger when it is full
+        if (line_count >= line_capacity) {
+            line_capacity = line_capacity ? line_capacity * 2 : 1;
+            char **temp = realloc(lines, line_capacity * sizeof(char *));
+            if (temp == NULL) {
+                free(line);
+                printf("my-grep: out of memory\n");
+                exit(1);
+            }
+            lines = temp;
         }
+        lines[line_count] = strdup(line);       // keep a copy of the line
+        if (lines[line_count] == NULL) {
+            free(line);
+            printf("my-grep: out of memory\n");
+            exit(1);
+        }
+        line_count++;
     }
-
     free(line);
+
+    // Now go through the saved lines and print the ones containing the term
+    for (size_t i = 0; i < line_count; i++) {
+        if (strstr(lines[i], search_term) != NULL) {
+            printf("%s", lines[i]);
+            // add a newline if the line did not have one
+            if (lines[i][strlen(lines[i]) - 1] != '\n')
+                printf("\n");
+        }
+        free(lines[i]);
+    }
+    free(lines);
 }
 
 
@@ -62,6 +91,5 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    printf("\n");                                       // Start a new line
     return 0;
 }
