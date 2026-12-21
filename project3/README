@@ -1,0 +1,25 @@
+# Project 3: xv6 system calls
+
+Adds two system calls to xv6:
+
+`getreadcount()` returns how many times `read()` has been called since boot.
+`getsyscount(num, reset)` returns how many times system call number `num` has been called. If `reset` is not 0, the counter is set to 0 afterwards.
+It returns -1 if `num` is invalid.
+
+## Files changed
+
+`sysfile.c`     | Added the `readcount` counter, increased in `sys_read`, and `sys_getreadcount` 
+`syscall.c`     | Added the `syscallcount[]` array, counting in `syscall()`, and `sys_getsyscount`; both new calls added to the table 
+`syscall.h`     | Added call numbers: `SYS_getreadcount` (22) and `SYS_getsyscount` (23) 
+`usys.S`        | Added user-side stubs for both calls 
+`user.h`        | Added prototypes for both calls 
+`Makefile`      | Added `_readcount` and `_syscalltest` to `UPROGS`
+
+## Files added
+`readcount.c`   | Test for `getreadcount()`: the count grows by 10 after 10 reads
+`syscalltest.c` | Test for `getsyscount()`: counting, reset, other calls, invalid number
+
+## Run
+    make qemu-nox
+Then type `readcount` or `syscalltest` at the xv6 `$` prompt.
+Exit QEMU with Ctrl-A, then X.
