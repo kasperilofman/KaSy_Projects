@@ -45,11 +45,11 @@ int main(int argc, char *argv[]) {
     int count = 0;                                      // count of current_char in a row
     int current_char = EOF;
 
-    for (int i = 1; i < argc; i++) {        // compress files in turn
+    for (int i = 1; i < argc; i++) {                    // compress files in turn
         compress_file(argv[i], &count, &current_char);
     }
 
-    if (count > 0) {                        // write the last run after the last file
+    if (count > 0) {                                    // write the last run after the last file
         write_run(count, current_char);
     }
 
