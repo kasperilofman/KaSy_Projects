@@ -6,6 +6,12 @@
 // example: "aaabbb" -> 3a3b
 
 
+// write one run: 4 byte count and 1 byte char
+void write_run(int count, int current_char) {
+    fwrite(&count, sizeof(int), 1, stdout);
+    fputc(current_char, stdout);
+}
+
 // compress file and write to stdout
 void compress_file(const char *filename) {
     FILE *file = fopen(filename, "r");
@@ -28,9 +34,8 @@ void compress_file(const char *filename) {
         if (next_char == current_char) {
             count++;                                    // same character, run lengthens
         } else {
-            fwrite(&count, sizeof(int), 1, stdout);     // run ended, write 4 byte count, and 1 byte char
-            fputc(current_char, stdout);
-            current_char = next_char;                   // get to next character
+            write_run(count, current_char);
+            current_char = next_char; // get to next character
             count = 1;
         }
     }
