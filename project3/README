@@ -2,7 +2,8 @@
 
 # How to run
 `make qemu-nox`
-Then type `readcount` or `syscalltest` at the xv6 `$` prompt.
+Then type `readcount` or `syscalltest` at the xv6 `$` prompt to run automated tests.
+Type `syscount number [reset]` to hand test the `getsyscount()`
 Exit QEMU with Ctrl-A, then X.
 
 Adds two system calls to xv6:
