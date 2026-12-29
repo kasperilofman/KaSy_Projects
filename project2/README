@@ -40,7 +40,20 @@ An unreadable file prints.
 # description
 Runlength encoding. Each run of the same character writes a 4-byte
 integer (the count) followed by the 1-byte character, to standard output.
-For example "aaabbb" becomes `3 'a' 3 'b'`.
+For example `aaabbb` becomes `3a3b`.
 With no arguments print `my-zip: file1 [file2 ...]` and exit with 1.
 
 Each file is compressed separately in its turn.
+
+## my-unzip
+
+# How to run
+`./my-unzip file1 [file2 ...]`
+
+# description
+Runlength encoding decompression. Reads each entry as a 4-byte integer count 
+with fread(), followed by one character, and prints that character count times.
+For example `3a3b` becomes `aaabbb`.
+With no arguments print `my-unzip: file1 [file2 ...]` and exit with 1.
+
+Each file is decompressed separately in its turn.

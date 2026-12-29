@@ -1,12 +1,20 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 
 // maximum line length buffer
 #define MAX_LINE_LEN 1024
 
 void reverse_lines(FILE *input, FILE *output);
 void handle_error(const char *message, const char *filename);
+
+// Method for comparing files
+int same_file(const char *a, const char *b) {                   // from Claude, Sonnet 5.6 - medium
+    struct stat sa, sb;                                         // empty forms
+    return stat(a, &sa) == 0 && stat(b, &sb) == 0 &&            // stat() looks up a name and fills the form, o success, 1 failure
+           sa.st_dev == sb.st_dev && sa.st_ino == sb.st_ino;    // st_dev is the device, st_ino is the inode number, check both
+}
 
 int main(int argc, char *argv[]) {
     FILE *input = stdin;
@@ -30,11 +38,18 @@ int main(int argc, char *argv[]) {
     // output file if provided
     if (argc == 3) {
         // Check if input and output files are the same
-        if (strcmp(argv[1], argv[2]) == 0) {
-            fprintf(stderr, "Input and output file must differ\n");
+
+        // if (strcmp(argv[1], argv[2]) == 0) {                                     // old method used with strcmp()
+        //     fprintf(stderr, "reverse: input and output file must differ\n");
+        //     if (input != stdin) fclose(input);
+        //     exit(1);
+        // }
+
+        if (same_file(argv[1], argv[2])) {                                      
+            fprintf(stderr, "reverse: input and output file must differ\n");
             if (input != stdin) fclose(input);
             exit(1);
-        }
+        }  
         
         output = fopen(argv[2], "w");
         if (output == NULL) {
