@@ -69,6 +69,8 @@ sys_dup(void)
 // Global counter for read() calls
 int readcount = 0;
 
+struct spinlock readcountlock;
+
 int
 sys_read(void)
 {
@@ -77,7 +79,9 @@ sys_read(void)
   char *p;
 
   // count happens before arguemnt check, so if read() fails it is still counted
+  acquire(&readcountlock);
   readcount++;
+  release(&readcountlock);
 
   if(argfd(0, 0, &f) < 0 || argint(2, &n) < 0 || argptr(1, &p, n) < 0)
     return -1;

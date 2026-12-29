@@ -1,5 +1,6 @@
 #include "types.h"
 #include "defs.h"
+#include "spinlock.h"
 #include "param.h"
 #include "memlayout.h"
 #include "mmu.h"
@@ -156,6 +157,8 @@ sys_getsyscount(void)
   return count;
 }
 
+struct spinlock countlock;
+
 void
 syscall(void)
 {
@@ -164,7 +167,9 @@ syscall(void)
 
   num = curproc->tf->eax;
   if(num > 0 && num < NELEM(syscalls) && syscalls[num]) {
-    syscallcount[num]++;                                    // count before call, so everything is counted. 
+    acquire(&countlock);
+    syscallcount[num]++; // count before call, so everything is counted.
+    release(&countlock);
     curproc->tf->eax = syscalls[num]();
   }
   else
