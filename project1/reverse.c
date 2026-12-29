@@ -3,9 +3,6 @@
 #include <string.h>
 #include <sys/stat.h>
 
-// maximum line length buffer
-#define MAX_LINE_LEN 1024
-
 void reverse_lines(FILE *input, FILE *output);
 void handle_error(const char *message, const char *filename);
 
@@ -31,7 +28,7 @@ int main(int argc, char *argv[]) {
         input = fopen(argv[1], "r");
         if (input == NULL) {
             handle_error("error: cannot open file", argv[1]);
-            // exit(1);
+            exit(1);
         }
     }
 
@@ -46,7 +43,7 @@ int main(int argc, char *argv[]) {
         // }
 
         if (same_file(argv[1], argv[2])) {                                      
-            fprintf(stderr, "reverse: input and output file must differ\n");
+            fprintf(stderr, "Input and output file must differ\n");
             if (input != stdin) fclose(input);
             exit(1);
         }  
@@ -54,7 +51,7 @@ int main(int argc, char *argv[]) {
         output = fopen(argv[2], "w");
         if (output == NULL) {
             handle_error("error: cannot open file", argv[2]);
-            // exit(1);
+            exit(1);
         }
     }
 
